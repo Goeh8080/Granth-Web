@@ -1,0 +1,91 @@
+name: granth_web
+description: "ग्रंथ प्रबंधन — web version, login only, no tracking (विषय, ग्रंथ, प्रमाण, गैलरी, PDF)."
+publish_to: 'none'
+version: 1.0.0+2
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  animations: ^3.0.0
+  dio: ^5.8.0
+  flutter_svg: ^2.1.0
+  image: ^4.5.0
+  image_picker: ^1.2.1
+  package_info_plus: ^10.2.2
+  share_plus: ^13.3.1
+  shared_preferences: ^2.5.3
+  unorm_dart: ^0.3.0
+  url_launcher: ^6.3.1
+  firebase_core: ^5.1.0
+  firebase_auth: ^7.0.1
+  # t421: muted looping brand / admin folder videos (chooser, Settings, folder icons)
+  video_player: ^2.9.5
+  material_ui: ^1.12.0
+  cupertino_ui: ^1.1.7
+  # Counter tick: short preloaded click/bell (low-latency pool)
+  connectivity_plus: ^7.0.0
+  audioplayers: ^6.8.1
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icons/
+    - assets/structure/structure.json
+    - assets/fonts/NotoSansDevanagari-Full.ttf
+    - assets/brand/
+    - assets/brand/login/
+    - assets/brand/video/
+    - assets/brand/aarti/
+    - assets/brand/ebook/covers/
+    - assets/brand/ebook/reader/
+    - assets/brand/counter/
+    - assets/brand/logo_pack/gold_rim/
+  fonts:
+    - family: NotoDeva
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/NotoSansDevanagari-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansDevanagari-SemiBold.ttf
+          weight: 600
+    - family: DMSans
+      fonts:
+        - asset: assets/fonts/DMSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/DMSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/DMSans-SemiBold.ttf
+          weight: 600
+    - family: YatraOne
+      fonts:
+        - asset: assets/fonts/YatraOne-Devanagari.ttf
+    - family: YatraOneLatin
+      fonts:
+        - asset: assets/fonts/YatraOne-Latin.ttf
+    # Full Devanagari font: the fallback named by every text style (it was bundled but never
+    # registered, so the fallback did nothing).
+    - family: NotoDevaFull
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Full.ttf
+    - family: TiroDevanagari
+      fonts:
+        - asset: assets/fonts/TiroDevanagariSanskrit-Regular.ttf
+    # t368: the serif "Granths" title + italic subtitle (DM Serif Display, SIL OFL 1.1: assets/fonts/DMSerifDisplay-OFL.txt)
+    - family: DMSerif
+      fonts:
+        - asset: assets/fonts/DMSerifDisplay-Regular.ttf
+        - asset: assets/fonts/DMSerifDisplay-Italic.ttf
+          style: italic
+    - family: NotoDevaFull
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Full.ttf
