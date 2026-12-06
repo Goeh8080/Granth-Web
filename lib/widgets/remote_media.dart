@@ -39,15 +39,17 @@ class MediaCache {
 
   /// Stable file name for [url] (FNV-1a 64 of the URL + its extension).
   static String keyFor(String url) {
-    var h = 0xcbf29ce484222325;
+    var h = BigInt.parse('cbf29ce484222325', radix: 16);
+    final prime = BigInt.parse('100000001b3', radix: 16);
+    final mask = (BigInt.one << 64) - BigInt.one;
     for (final b in utf8.encode(url)) {
-      h ^= b;
-      h = (h * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
+      h ^= BigInt.from(b);
+      h = (h * prime) & mask;
     }
     final path = Uri.tryParse(url)?.path.toLowerCase() ?? '';
     final dot = path.lastIndexOf('.');
     final ext = dot >= 0 && path.length - dot <= 5 ? path.substring(dot) : '';
-    return '${h.toUnsigned(64).toRadixString(16)}$ext';
+    return '${h.toRadixString(16)}$ext';
   }
 
   /// Tests / local renders: treat [f] as the downloaded copy of [url].

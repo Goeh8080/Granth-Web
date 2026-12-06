@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import '../services/api.dart' show kShareHosts;
 import '../services/events.dart';
 import '../services/storage.dart';
 
@@ -295,8 +294,15 @@ class AppNav extends ChangeNotifier {
 
 /// Deep link → hash (`granth://open?topic=…`, `https://granthprabandhan.pages.dev/open?id=…`;
 /// old `https://granth.grok.me/open?…` links keep working).
+/// True for /open and /open/… (query or #/route). Any host: this web app may be
+/// served from Firebase Hosting, Netlify, Cloudflare Pages, etc.
+bool _isOpenPath(Uri u) {
+  final p = u.path;
+  return p == '/open' || p.startsWith('/open/');
+}
+
 String? hashFromLink(Uri u) {
-  final ok = (u.scheme == 'granth') || ((u.scheme == 'https' || u.scheme == 'http') && kShareHosts.contains(u.host) && u.path.startsWith('/open'));
+  final ok = (u.scheme == 'granth') || ((u.scheme == 'https' || u.scheme == 'http') && _isOpenPath(u));
   if (!ok) return null;
   final q = u.queryParameters;
   if ((q['topic'] ?? '').isNotEmpty) return '#/pramans?topic=${q['topic']}';
