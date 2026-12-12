@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/models.dart';
 
-const kOrigin = 'https://granth-prabandhan.wnmsolutions.com';
+const kOrigin = 'https://granth-admin.vedpuran8090.workers.dev/web-proxy';
 /// Share links: this web app's own origin + /open (old granth.grok.me / pages.dev
 /// links still open in [hashFromLink]).
 String get kShareBase => '${Uri.base.origin}/open';
